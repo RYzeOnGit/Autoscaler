@@ -1,0 +1,40 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: autoscalerx-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.DoubleDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.DoubleSerializer
+
+autoscalerx:
+  kafka:
+    topic: metrics-stream
+  ewma:
+    alpha: 0.3               # Smoothing factor (0=ignore new data, 1=ignore history)
+    spike-threshold: 600.0   # RPS threshold to trigger scale-up
+    cooldown-seconds: 60     # Prevent thrashing — wait before scaling again
+  ecs:
+    cluster: autoscalerx-cluster
+    service: autoscalerx-service
+    min-tasks: 1
+    max-tasks: 10
+  aws:
+    endpoint: http://localhost:4566   # LocalStack endpoint
+    region: us-east-1
+    access-key: test
+    secret-key: test
+
+---
+# Real AWS profile — just remove the endpoint override
+spring:
+  config:
+    activate:
+      on-profile: prod
+autoscalerx:
+  aws:
+    endpoint:   # empty = use real AWS
+    region: ca-central-1
