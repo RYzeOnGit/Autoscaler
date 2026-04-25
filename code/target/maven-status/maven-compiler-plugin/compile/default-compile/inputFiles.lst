@@ -1,0 +1,7 @@
+/home/ryan/code/Autoscaler/code/src/main/java/com/autoscalerx/config/AwsClientConfig.java
+/home/ryan/code/Autoscaler/code/src/main/java/com/autoscalerx/scaler/EcsScaler.java
+/home/ryan/code/Autoscaler/code/src/main/java/com/autoscalerx/model/ScalingEvent.java
+/home/ryan/code/Autoscaler/code/src/main/java/com/autoscalerx/controller/StatusController.java
+/home/ryan/code/Autoscaler/code/src/main/java/com/autoscalerx/AutoScalerXApplication.java
+/home/ryan/code/Autoscaler/code/src/main/java/com/autoscalerx/engine/EwmaEngine.java
+/home/ryan/code/Autoscaler/code/src/main/java/com/autoscalerx/demo/DemoTrafficRunner.java

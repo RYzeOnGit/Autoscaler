@@ -1,0 +1,9 @@
+com/autoscalerx/model/ScalingEvent$Direction.class
+com/autoscalerx/controller/StatusController.class
+com/autoscalerx/scaler/EcsScaler.class
+com/autoscalerx/model/ScalingEvent$ScalingEventBuilder.class
+com/autoscalerx/model/ScalingEvent.class
+com/autoscalerx/engine/EwmaEngine.class
+com/autoscalerx/AutoScalerXApplication.class
+com/autoscalerx/demo/DemoTrafficRunner.class
+com/autoscalerx/config/AwsClientConfig.class

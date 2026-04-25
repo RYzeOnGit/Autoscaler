@@ -1,0 +1,53 @@
+server:
+  port: 8081
+
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: autoscalerx-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.DoubleDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.DoubleSerializer
+
+autoscalerx:
+  kafka:
+    topic: metrics-stream
+  ewma:
+    alpha: 0.3
+    spike-threshold: 600.0
+    cooldown-seconds: 60
+  ecs:
+    cluster: autoscalerx-cluster
+    service: autoscalerx-service
+    min-tasks: 1
+    max-tasks: 10
+  aws:
+    endpoint: http://localhost:4566
+    region: us-east-1
+    access-key: test
+    secret-key: test
+  demo:
+    dry-run: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+autoscalerx:
+  aws:
+    endpoint:
+    region: ca-central-1
+
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+autoscalerx:
+  demo:
+    dry-run: true
